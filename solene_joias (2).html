@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solene Joias — Semijóias Banhadas a Ouro</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-2: #0f1f38;
+    --gold: #d4af37;
+    --gold-light: #e8c84a;
+    --gold-dim: rgba(212,175,55,0.18);
+    --gold-faint: rgba(212,175,55,0.07);
+    --cream: #f5f0e8;
+    --cream-dim: rgba(245,240,232,0.65);
+    --cream-faint: rgba(245,240,232,0.35);
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--gold-dim);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .logo span {
+    font-family: var(--font-body);
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: rgba(212,175,55,0.55);
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-top: -2px;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+  }
+  .nav-links a {
+    color: var(--cream-dim);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 22px;
+    border: 0.5px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy); }
+  .nav-cta svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 0.5px solid var(--gold-dim);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,175,55,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 6vw, 62px);
+    font-weight: 400;
+    line-height: 1.12;
+    color: var(--cream);
+    margin-bottom: 1.25rem;
+    letter-spacing: 1px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--cream-dim);
+    max-width: 460px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 15px 40px;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+    font-family: var(--font-body);
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream-dim);
+    border: 0.5px solid rgba(245,240,232,0.3);
+    padding: 15px 40px;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .section-header h2 {
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: 1px;
+  }
+
+  /* ── CATEGORIAS ── */
+  #colecoes { border-bottom: 0.5px solid var(--gold-dim); }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .cat-card {
+    background: var(--gold-faint);
+    border: 0.5px solid var(--gold-dim);
+    border-radius: 6px;
+    padding: 1.75rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .cat-card:hover {
+    background: rgba(212,175,55,0.12);
+    border-color: rgba(212,175,55,0.45);
+    transform: translateY(-2px);
+  }
+  .cat-icon {
+    font-size: 26px;
+    margin-bottom: 0.6rem;
+    display: block;
+    color: var(--gold);
+  }
+  .cat-card p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+  }
+
+  /* ── PRODUTOS ── */
+  #produtos {
+    background: rgba(212,175,55,0.025);
+    border-top: 0.5px solid var(--gold-dim);
+    border-bottom: 0.5px solid var(--gold-dim);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--navy-2);
+    border: 0.5px solid var(--gold-dim);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.25s;
+  }
+  .product-card:hover {
+    border-color: rgba(212,175,55,0.45);
+    transform: translateY(-4px);
+  }
+
+  .product-img {
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gold-faint);
+    font-size: 52px;
+    position: relative;
+  }
+  .product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+
+  .product-body { padding: 1.1rem 1rem; }
+  .product-cat {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(212,175,55,0.6);
+    margin-bottom: 5px;
+  }
+  .product-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cream);
+    line-height: 1.4;
+    margin-bottom: 10px;
+    min-height: 36px;
+  }
+  .product-price {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .product-price small {
+    font-family: var(--font-body);
+    font-size: 10px;
+    color: var(--cream-faint);
+    display: block;
+    letter-spacing: 1px;
+  }
+
+  .btn-product {
+    display: block;
+    width: 100%;
+    padding: 9px;
+    background: transparent;
+    border: 0.5px solid var(--gold-dim);
+    color: var(--cream-dim);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+  }
+  .btn-product:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--gold-faint);
+  }
+
+  /* ── DIFERENCIAIS ── */
+  .dif-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+  .dif-item {
+    text-align: center;
+    padding: 1.75rem 1rem;
+    border: 0.5px solid var(--gold-dim);
+    border-radius: 8px;
+    background: var(--gold-faint);
+  }
+  .dif-icon {
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .dif-item h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .dif-item p {
+    font-size: 12px;
+    color: var(--cream-faint);
+    line-height: 1.65;
+  }
+
+  /* ── CTA / SOCIAL ── */
+  #contato {
+    text-align: center;
+    border-top: 0.5px solid var(--gold-dim);
+  }
+  #contato h2 {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+  #contato p.sub {
+    font-size: 14px;
+    color: var(--cream-dim);
+    margin-bottom: 2.5rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border: 0.5px solid var(--gold-dim);
+    background: transparent;
+    color: var(--cream-dim);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .social-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 0.5px solid rgba(212,175,55,0.1);
+    padding: 1.75rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer p { font-size: 11px; color: var(--cream-faint); letter-spacing: 0.5px; }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: rgba(212,175,55,0.4);
+    letter-spacing: 3px;
+  }
+
+  /* ── RESPONSIVO ── */
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero { padding: 4rem 1.25rem 3rem; }
+    section { padding: 3.5rem 1.25rem; }
+    footer { padding: 1.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Solene <span>Joias</span></a>
+  <ul class="nav-links">
+    <li><a href="#colecoes">Coleções</a></li>
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/5511950796362?text=Olá! Vi o site da Solene Joias e gostaria de mais informações." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="eyebrow">Semijóias banhadas a ouro · São Paulo</p>
+  <h1>Beleza que <em>ilumina</em><br>quem você é</h1>
+  <p class="hero-sub">Peças delicadas e sofisticadas para cada momento especial — do dia a dia ao grande evento.</p>
+  <div class="hero-btns">
+    <a href="#produtos" class="btn-gold">Ver coleção</a>
+    <a href="https://wa.me/5511950796362?text=Olá! Vi o site da Solene Joias e gostaria de mais informações." class="btn-outline" target="_blank" rel="noopener">Falar conosco</a>
+  </div>
+</section>
+
+<!-- CATEGORIAS -->
+<section id="colecoes">
+  <div class="section-header">
+    <p class="section-tag">Explore</p>
+    <h2>Nossas categorias</h2>
+  </div>
+  <div class="cat-grid">
+    <a href="#produtos" class="cat-card"><span class="cat-icon">💍</span><p>Anéis</p></a>
+    <a href="#produtos" class="cat-card"><span class="cat-icon">📿</span><p>Colares</p></a>
+    <a href="#produtos" class="cat-card"><span class="cat-icon">✨</span><p>Brincos</p></a>
+    <a href="#produtos" class="cat-card"><span class="cat-icon">🔗</span><p>Pulseiras</p></a>
+    <a href="#produtos" class="cat-card"><span class="cat-icon">🌸</span><p>Tornozeleiras</p></a>
+    <a href="#produtos" class="cat-card"><span class="cat-icon">🎁</span><p>Conjuntos</p></a>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section id="produtos">
+  <div class="section-header">
+    <p class="section-tag">Coleção atual</p>
+    <h2>Nossas peças</h2>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-img">📿</div>
+      <div class="product-body">
+        <p class="product-cat">Colar</p>
+        <p class="product-name">Colar Zircônia Branca Floco Pequeno</p>
+        <p class="product-price">R$ 209,90<small>Banhado a ouro</small></p>
+        <a class="btn-product" href="https://wa.me/5511950796362?text=Olá! Tenho interesse no Colar Zircônia Branca Floco Pequeno (R$ 209,90). Pode me dar mais informações?" target="_blank" rel="noopener">Pedir agora</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">💎</div>
+      <div class="product-body">
+        <p class="product-cat">Colar</p>
+        <p class="product-name">Colar Moissanite 5,5mm com Zircônia Branca</p>
+        <p class="product-price">R$ 439,90<small>0,6CT · 66 pontos</small></p>
+        <a class="btn-product" href="https://wa.me/5511950796362?text=Olá! Tenho interesse no Colar Moissanite 5,5mm com Zircônia Branca (R$ 439,90). Pode me dar mais informações?" target="_blank" rel="noopener">Pedir agora</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">🌺</div>
+      <div class="product-body">
+        <p class="product-cat">Colar</p>
+        <p class="product-name">Colar Pérola, Olho de Tigre e Zircônia — Mix de Pedras</p>
+        <p class="product-price">R$ 299,90<small>Banhado a ouro</small></p>
+        <a class="btn-product" href="https://wa.me/5511950796362?text=Olá! Tenho interesse no Colar Pérola Olho de Tigre (R$ 299,90). Pode me dar mais informações?" target="_blank" rel="noopener">Pedir agora</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">💍</div>
+      <div class="product-body">
+        <p class="product-cat">Anel</p>
+        <p class="product-name">Anel Zircônia Branca Aliança 3 Linhas — Tam. 14</p>
+        <p class="product-price">R$ 139,90<small>Banhado a ouro</small></p>
+        <a class="btn-product" href="https://wa.me/5511950796362?text=Olá! Tenho interesse no Anel Zircônia Branca Aliança 3 Linhas Tam.14 (R$ 139,90). Pode me dar mais informações?" target="_blank" rel="noopener">Pedir agora</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">💧</div>
+      <div class="product-body">
+        <p class="product-cat">Brinco</p>
+        <p class="product-name">Brinco Cristal London Blue e Zircônia Branca Gota</p>
+        <p class="product-price">R$ 99,90<small>Banhado a ouro</small></p>
+        <a class="btn-product" href="https://wa.me/5511950796362?text=Olá! Tenho interesse no Brinco Cristal London Blue Gota (R$ 99,90). Pode me dar mais informações?" target="_blank" rel="noopener">Pedir agora</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">⭕</div>
+      <div class="product-body">
+        <p class="product-cat">Brinco</p>
+        <p class="product-name">Brinco Argola Folheada Lisa 6mm / 30mm</p>
+        <p class="product-price">R$ 99,90<small>Folheado a ouro</small></p>
+        <a class="btn-product" href="https://wa.me/5511950796362?text=Olá! Tenho interesse no Brinco Argola Folheada Lisa 6mm (R$ 99,90). Pode me dar mais informações?" target="_blank" rel="noopener">Pedir agora</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section>
+  <div class="section-header">
+    <p class="section-tag">Por que a Solene?</p>
+    <h2>O que nos torna especiais</h2>
+  </div>
+  <div class="dif-grid">
+    <div class="dif-item">
+      <span class="dif-icon">🛡️</span>
+      <h4>Garantia de qualidade</h4>
+      <p>Semijóias com banho espesso e alta durabilidade</p>
+    </div>
+    <div class="dif-item">
+      <span class="dif-icon">📦</span>
+      <h4>Entrega para todo o Brasil</h4>
+      <p>Embalagem exclusiva e envio seguro</p>
+    </div>
+    <div class="dif-item">
+      <span class="dif-icon">💬</span>
+      <h4>Atendimento pelo WhatsApp</h4>
+      <p>Tiramos todas as dúvidas com agilidade</p>
+    </div>
+    <div class="dif-item">
+      <span class="dif-icon">🔄</span>
+      <h4>Troca facilitada</h4>
+      <p>Política de troca simples e sem burocracia</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTATO -->
+<section id="contato">
+  <p class="section-tag">Vamos conversar</p>
+  <h2>Fale com a gente</h2>
+  <p class="sub">Atendemos pelo WhatsApp e redes sociais — resposta rápida, sempre!</p>
+  <a href="https://wa.me/5511950796362?text=Olá! Vim pelo site da Solene Joias e gostaria de mais informações." class="btn-gold" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  <div class="social-links">
+    <a class="social-btn" href="https://instagram.com/joias.solene" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @joias.solene
+    </a>
+    <a class="social-btn" href="https://wa.me/5511950796362" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      (11) 95079-6362
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Solene Joias · Todos os direitos reservados · São Paulo, SP</p>
+  <div class="footer-logo">Solene</div>
+</footer>
+
+</body>
+</html>
